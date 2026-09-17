@@ -214,6 +214,24 @@ built-in `tuwunel --health-check` is the only one that can run.
 A browser-integrity rule is rejecting the script's user agent, not a Matrix error.
 Send a normal `User-Agent` (or use `curl`). Real clients are unaffected.
 
+### The server is unreachable after a host reboot
+
+The container rode out every reboot on its own until 15 Sep 2026, when it did not: it was
+stopped cleanly at shutdown (SIGTERM, exit 0) and Docker then failed to restore it on that
+boot *and* the next one, leaving Matrix down for 49 hours. Nothing in dockerd's log explains
+the omission, so recovery no longer depends on Docker's bookkeeping:
+
+- `restart: always` in `compose.yml` (not `unless-stopped`) — `always` ignores the "was
+  stopped" flag that suppressed the restore.
+- `container-reconcile.service` starts any container on its must-run list that is not
+  running, once `docker.service` is up.
+- `check-messaging.sh` (5-minute timer) alerts on ntfy within minutes if the public
+  endpoints are still down, and now retries the notification if ntfy cannot accept it.
+
+Confirm with `docker inspect -f '{{.HostConfig.RestartPolicy.Name}}' tuwunel` → `always`,
+`systemctl status container-reconcile.service`, and
+`curl -s -o /dev/null -w '%{http_code}\n' https://matrix.alimunee.com/_matrix/client/versions`.
+
 ### Uploads are filling the backed-up volume
 
 Check the media provider actually took effect — `TUWUNEL_STORAGE_PROVIDER__MEDIA__LOCAL__BASE_PATH`

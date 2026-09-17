@@ -123,6 +123,17 @@ without Tailscale, so it depends on the public path working end to end:
 `https://element.alimunee.com/` through Cloudflare, requiring a `200` plus a body
 marker, and notifies ntfy (`system-alerts`) only when an endpoint changes state.
 
+**A state change is only consumed once ntfy accepts the notification.** The timer's
+first run lands seconds after boot, while ntfy itself is still starting; the earlier
+version recorded the new state regardless, so a single failed POST silenced the whole
+outage — Tuwunel sat stopped for 49 h in Sept 2026 with the alert sitting in
+`/var/log/messaging-check.log` and nobody told. Failed deliveries are now retried on the
+next run.
+
+Recovery after a reboot does not depend on that check either: `container-reconcile.service`
+starts any must-run container Docker left stopped once `docker.service` is up (see
+[System Maintenance](../system/05_maintenance.md)).
+
 Uptime Kuma and Beszel remain the dashboard-facing tools (`uptime-kuma` is at
 `uptime.alimunee.com`); their monitors are configured in the UI and therefore are
 not in this repository. The reachability check above lives in git so the

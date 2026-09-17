@@ -13,6 +13,23 @@
 | **Btrfs Scrub**         | Weekly    | Data integrity       | `btrfs-scrub.timer`                                                                                                |
 | **Snapshot Cleanup**    | Automatic | Space management     | Snapper timeline cleanup                                                                                           |
 | **Security Updates**    | Daily     | System security      | Unattended upgrades                                                                                                |
+| **Container Reconcile** | At boot   | Start must-run containers Docker left stopped | `container-reconcile.service` — runs once after `docker.service` |
+
+## Container Reconcile (boot)
+
+`container-reconcile.service` starts every container on its must-run list that is not
+running, once `docker.service` is up. It exists because Docker's restart bookkeeping is
+not a guarantee: on 15 Sep 2026 the host rebooted, `tuwunel` was stopped cleanly at
+shutdown, and Docker then failed to restore it on that boot *and* the next one — 49
+hours of downtime, with nothing in dockerd's log to explain the omission.
+
+- **Script**: `/usr/local/bin/container-reconcile.sh` — the must-run list is inside it
+- **Log**: `/var/log/container-reconcile.log`; also posts an ntfy summary when it starts anything
+- **Not a timer, on purpose**: it runs once per boot. A 5-minute keep-alive would also undo
+  containers stopped deliberately (maintenance, debugging); mid-day failures are the alerting
+  path's job — Uptime Kuma and `check-messaging.sh`.
+- **Verify**: `systemctl start container-reconcile.service` then read the log; with everything
+  already up it writes one "nothing to do" line.
 
 ## Manual Maintenance Tasks
 

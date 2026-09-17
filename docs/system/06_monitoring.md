@@ -15,6 +15,7 @@
 | **Btrfs Scrub**           | Weekly     | Data integrity verification    | ✅ Active |
 | **Snapper Snapshots**     | Hourly     | Automated filesystem snapshots | ✅ Active |
 | **Fail2ban**              | Continuous | SSH intrusion detection        | ✅ Active |
+| **Messaging Endpoints**   | Every 5 min | Matrix/Element reachability   | ✅ Active |
 
 ### 1. Btrfs & SMART Monitor
 - **Script**: `/usr/local/bin/btrfs-smart-monitor.sh`
@@ -59,6 +60,18 @@
 - **Jails**: sshd, sshd-ddos
 - **Integration**: Firewalld rule management
 - **Alerting**: Failed login attempts and bans
+
+### 5. Messaging Endpoint Reachability
+- **Script**: `/usr/local/bin/check-messaging.sh`
+- **Service/Timer**: `check-messaging.service` / `check-messaging.timer` (every 5 min, `OnCalendar=*:0/5:00`)
+- **Log / state**: `/var/log/messaging-check.log`, one state file per endpoint in `/var/lib/messaging-check/`
+- **Targets**: `https://matrix.alimunee.com/_matrix/client/versions` (needs `200` + `versions`) and
+  `https://element.alimunee.com/` (needs `200` + `Element`), fetched through Cloudflare exactly as a
+  friend's phone does, so DNS, the tunnel, TLS, Traefik and the container are all covered.
+- **Alerting**: ntfy `system-alerts`, on state change only. A change is consumed **only after ntfy
+  accepts the notification**; a failed POST (ntfy is still starting when the check fires seconds
+  after boot) is retried on the next run. Before that fix one failed boot-time POST silenced a
+  49-hour outage: the alert was in the log, nobody was told.
 
 ## Monitoring Dashboard Tools
 
