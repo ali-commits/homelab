@@ -2,7 +2,12 @@ services:
   tuwunel:
     image: ghcr.io/matrix-construct/tuwunel:${TUWUNEL_VERSION:-latest}
     container_name: tuwunel
-    restart: unless-stopped
+    # always, not unless-stopped: on 15 Sep 2026 a host reboot left this container
+    # stopped and Docker never restored it on the following two boots, so the family
+    # Matrix server was down for 49 h. `always` ignores the "was stopped" flag that
+    # `unless-stopped` honours, which is the state that swallowed it. The boot
+    # reconcile unit (container-reconcile.service) is the second line of defence.
+    restart: always
     # A first boot after an upgrade can run a database migration that must not be
     # interrupted, and compose's default 10 s grace would kill the server midway.
     stop_grace_period: 30m
