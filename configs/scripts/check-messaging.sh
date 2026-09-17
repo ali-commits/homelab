@@ -3,9 +3,17 @@
 #
 # Every request goes out through Cloudflare exactly as a friend's phone does, so a
 # failure covers the whole path: DNS, the tunnel, TLS, Traefik routing, and the
-# container itself. It runs from cron every 5 minutes and alerts only on a state
-# CHANGE - one notification when an endpoint falls over and one when it returns -
-# so a long outage does not spam anyone.
+# container itself. It runs from the timer every 5 minutes and alerts only on a
+# state CHANGE - one notification when an endpoint falls over and one when it
+# returns - so a long outage does not spam anyone.
+#
+# A state change is consumed ONLY once ntfy has accepted the notification. The
+# timer's first run lands seconds after boot, while ntfy is still starting; the
+# previous version wrote the new state anyway, so that single failed POST silenced
+# the whole outage (Tuwunel sat down for 49 h, 15-17 Sep 2026, with the alert
+# recorded in this log and never delivered). Retrying costs one extra POST per
+# 5-minute run, and a blip that heals before ntfy is reachable now goes unannounced
+# instead of being reported late.
 set -uo pipefail
 
 STATE_DIR="${STATE_DIR:-/var/lib/messaging-check}"
@@ -30,17 +38,24 @@ CHECKS=(
 install -d -m 755 "${STATE_DIR}"
 FAILED=0
 
+# Returns 0 only when the notification actually reached ntfy. Callers must not
+# record a state transition on a non-zero return, or the alert is never retried.
 notify() {  # title, message, priority
     local title="$1" msg="$2" prio="${3:-3}"
-    if [ -n "${NTFY_URL}" ]; then
-        curl -sS --max-time 15 -X POST "${NTFY_URL}/${NTFY_TOPIC}" \
+    if [ -z "${NTFY_URL}" ]; then
+        echo "[$(date '+%F %T')] NOT DELIVERED (no NTFY_URL): ${title} - ${msg}" >> "${LOG_FILE}"
+        return 0
+    fi
+    if curl -sS --max-time 15 -X POST "${NTFY_URL}/${NTFY_TOPIC}" \
             -H "Title: ${title}" \
             -H "Priority: ${prio}" \
             -H "Tags: warning,messaging" \
-            -d "${msg}" >/dev/null 2>&1 \
-            || echo "[$(date '+%F %T')] ntfy POST failed" >> "${LOG_FILE}"
+            -d "${msg}" >/dev/null 2>&1; then
+        echo "[$(date '+%F %T')] ALERT ${title} - ${msg}" >> "${LOG_FILE}"
+        return 0
     fi
-    echo "[$(date '+%F %T')] ALERT ${title} - ${msg}" >> "${LOG_FILE}"
+    echo "[$(date '+%F %T')] ntfy POST failed, state kept for retry: ${title} - ${msg}" >> "${LOG_FILE}"
+    return 1
 }
 
 for entry in "${CHECKS[@]}"; do
@@ -60,13 +75,20 @@ for entry in "${CHECKS[@]}"; do
         # First run after install: record the state without announcing good news.
         printf '%s\n' "${state}" > "${state_file}"
     elif [ "${state}" != "${previous}" ]; then
+        delivered=0
         if [ "${state}" = down ]; then
             notify "Messaging endpoint DOWN: ${name}" \
-                "${url} returned HTTP ${code:-none} without '${marker}'. Check the tuwunel/element containers and the Cloudflare tunnel." 4
+                "${url} returned HTTP ${code:-none} without '${marker}'. Check the tuwunel/element containers and the Cloudflare tunnel." 4 \
+                && delivered=1
         else
-            notify "Messaging endpoint recovered: ${name}" "${url} returned HTTP ${code}." 3
+            notify "Messaging endpoint recovered: ${name}" "${url} returned HTTP ${code}." 3 \
+                && delivered=1
         fi
-        printf '%s\n' "${state}" > "${state_file}"
+        # Consume the transition only once it has been delivered, so a POST that
+        # failed because ntfy was still starting is retried on the next run.
+        if [ "${delivered}" = 1 ]; then
+            printf '%s\n' "${state}" > "${state_file}"
+        fi
     fi
 done
 
