@@ -1,0 +1,16 @@
+[Unit]
+Description=Start must-run containers that are not running (boot reconcile)
+Documentation=file:/HOMELAB/docs/system/05_maintenance.md
+After=docker.service network-online.target
+Requires=docker.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/container-reconcile.sh
+User=root
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
