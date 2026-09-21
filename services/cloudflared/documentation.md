@@ -23,6 +23,8 @@ services:
     container_name: cloudflared
     restart: unless-stopped
     command: tunnel --no-autoupdate run --token ${CLOUDFLARED_TUNNEL_TOKEN}
+    environment:
+      - TUNNEL_TRANSPORT_PROTOCOL=http2   # TCP transport; QUIC/UDP stalls on this uplink
     env_file:
       - .env
     dns:
@@ -157,6 +159,7 @@ curl -I https://myservice.alimunee.com
 | **Connection Failed** | `502 Bad Gateway`        | Verify target service is running and accessible                   |
 | **DNS Not Resolving** | Domain not found         | Run `flared add <subdomain>` to create both tunnel route and DNS record |
 | **DNS Cache Stale**   | `dig` works but `curl` fails | Flush local DNS cache: `resolvectl flush-caches`               |
+| **Intermittent hangs / `HTTP 000` / `520`** | Some requests take 2–20 s or never return, others are instant; every hostname affected; the containers, Traefik and the origin all answer in ~1 ms locally | The tunnel was using the QUIC/UDP transport, which stalled on this uplink (~30 % of requests) while plain TCP was clean. Force TCP: `TUNNEL_TRANSPORT_PROTOCOL=http2` in `compose.yml`, then `docker compose up -d`. Confirm with `docker logs cloudflared \| grep 'Initial protocol'` → `http2` and `protocol=http2` on the `Registered tunnel connection` lines. Revisit QUIC after a router restart. |
 
 ### **Important Configuration Notes**
 

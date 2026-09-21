@@ -4,6 +4,10 @@ services:
     container_name: cloudflared
     restart: unless-stopped
     command: tunnel --no-autoupdate run --token ${CLOUDFLARED_TUNNEL_TOKEN}
+    environment:
+      # The QUIC/UDP path stalls behind this uplink (multi-second hangs, ~30% of
+      # requests, only after the 2026-09-22 reboot). TCP transport is stable.
+      - TUNNEL_TRANSPORT_PROTOCOL=http2
     env_file:
       - .env
     dns:
