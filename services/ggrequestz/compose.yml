@@ -1,0 +1,127 @@
+services:
+  ggrequestz:
+    image: ghcr.io/xtreemmak/ggrequestz:latest
+    container_name: ggrequestz
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Asia/Kuala_Lumpur
+      - NODE_ENV=production
+      - POSTGRES_HOST=ggrequestz-postgres
+      # Database lives on the private network below, never on proxy.
+      - POSTGRES_PORT=5432
+      - POSTGRES_DB=ggrequestz
+      - POSTGRES_USER=ggrequestz
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      - REDIS_URL=redis://ggrequestz-redis:6379
+      - SESSION_SECRET=${SESSION_SECRET}
+      - AUTH_METHOD=basic
+      - IGDB_CLIENT_ID=${IGDB_CLIENT_ID}
+      - IGDB_CLIENT_SECRET=${IGDB_CLIENT_SECRET}
+      # Library cross-reference against RomM.
+      - LIBRARY_KIND=romm
+      - LIBRARY_URL=http://romm:8080
+      - LIBRARY_PUBLIC_URL=https://rom.alimunee.com
+      - LIBRARY_USERNAME=${ROMM_GGR_USER}
+      - LIBRARY_PASSWORD=${ROMM_GGR_PASSWORD}
+      # Local library index, so listing and search do not walk RomM each time.
+      - LIBRARY_SYNC_ENABLED=true
+      # Approved requests are POSTed to ROMarrNG, which does the acquisition.
+      - REQUEST_WEBHOOK_URL=http://romarr:6868/api/v1/webhook/ggrequestz?apikey=${ROMARR_API_KEY}
+      - PUBLIC_SITE_URL=https://discover.alimunee.com
+      - ORIGIN=https://discover.alimunee.com
+      - PM2_INSTANCES=2
+      - AUTO_MIGRATE=true
+      - UPDATE_CHECK_ENABLED=true
+    volumes:
+      - /storage/data/ggrequestz/logs:/app/logs
+    dns:
+      - 8.8.8.8
+      - 1.1.1.1
+    networks:
+      - proxy
+      - ggrequestz_internal
+    depends_on:
+      ggrequestz-postgres:
+        condition: service_healthy
+      ggrequestz-redis:
+        condition: service_healthy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.ggrequestz.rule=Host(`discover.alimunee.com`)"
+      - "traefik.http.services.ggrequestz.loadbalancer.server.port=3000"
+      - "traefik.docker.network=proxy"
+    healthcheck:
+      test: ["CMD", "node", "/app/scripts/healthcheck.cjs"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+        reservations:
+          memory: 256M
+
+  ggrequestz-postgres:
+    image: postgres:15-alpine
+    container_name: ggrequestz-postgres
+    restart: unless-stopped
+    environment:
+      - POSTGRES_DB=ggrequestz
+      - POSTGRES_USER=ggrequestz
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      - POSTGRES_INITDB_ARGS=--encoding=UTF-8 --lc-collate=C --lc-ctype=C
+      - PGDATA=/var/lib/postgresql/data/pgdata
+    volumes:
+      - /storage/data/ggrequestz/postgres:/var/lib/postgresql/data
+    networks:
+      - ggrequestz_internal
+      - db_network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ggrequestz -d ggrequestz"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+        reservations:
+          memory: 256M
+
+  ggrequestz-redis:
+    image: redis:7-alpine
+    container_name: ggrequestz-redis
+    restart: unless-stopped
+    command: redis-server --appendonly yes --maxmemory 256mb --maxmemory-policy allkeys-lru
+    volumes:
+      - /storage/data/ggrequestz/redis:/data
+    networks:
+      - ggrequestz_internal
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+    deploy:
+      resources:
+        limits:
+          memory: 384M
+        reservations:
+          memory: 32M
+
+networks:
+  proxy:
+    external: true
+  db_network:
+    external: true
+  ggrequestz_internal:
+    name: ggrequestz_internal
+    driver: bridge

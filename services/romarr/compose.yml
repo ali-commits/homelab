@@ -1,0 +1,78 @@
+services:
+  romarr:
+    image: ghcr.io/snapetech-org/romarrng:latest
+    container_name: romarr
+    restart: unless-stopped
+    env_file:
+      - .env
+    read_only: true
+    cap_drop:
+      - ALL
+    # The root entrypoint needs these only to own /config and drop to PUID:PGID.
+    cap_add:
+      - CHOWN
+      - SETGID
+      - SETUID
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=256m
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - UMASK=002
+      - TZ=Asia/Kuala_Lumpur
+      # Prowlarr finds the releases.
+      - PROWLARR_URL=http://prowlarr:9696
+      - PROWLARR_API_KEY=${PROWLARR_API_KEY}
+      # The library it files into is RomM's, mounted at /roms below.
+      - LIBRARY_KIND=romm
+      - LIBRARY_URL=http://romm:8080
+      - LIBRARY_USERNAME=${ROMM_ROMARR_USER}
+      - LIBRARY_PASSWORD=${ROMM_ROMARR_PASSWORD}
+      - LIBRARY_PATH=/roms
+      # Download client. qBittorrent reports /downloads, which is why the
+      # right-hand side is /downloads and not /storage/media/downloads.
+      - QBITTORRENT_URL=http://qbittorrent:8080
+      - QBITTORRENT_USER=${QBITTORRENT_USER}
+      - QBITTORRENT_PASS=${QBITTORRENT_PASS}
+      - QBITTORRENT_CATEGORY=romarr
+      # Shown and pinged on the System page.
+      - GGREQUESTZ_URL=http://ggrequestz:3000
+      - LOG_LEVEL=INFO
+    volumes:
+      # Settings, history, the API key and the password hash — this is the install.
+      - /storage/data/romarr/config:/config
+      # Library root, exactly the tree RomM scans.
+      - /storage/Games/roms:/roms
+      # Completed downloads. The right-hand side must match what qBittorrent reports.
+      - /storage/media/downloads:/downloads
+    dns:
+      - 8.8.8.8
+      - 1.1.1.1
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.romarr.rule=Host(`romarr.alimunee.com`)"
+      - "traefik.http.services.romarr.loadbalancer.server.port=6868"
+      - "traefik.docker.network=proxy"
+    healthcheck:
+      # The image has python3 but no wget/curl, and Traefik v3 filters
+      # unhealthy containers out of its config — a shell healthcheck that
+      # cannot run would silently 404 the domain.
+      test: ["CMD-SHELL", "python3 -c \"import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:6868/api/health', timeout=5).status==200 else 1)\""]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+        reservations:
+          memory: 128M
+
+networks:
+  proxy:
+    external: true

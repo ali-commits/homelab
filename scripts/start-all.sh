@@ -16,10 +16,22 @@ while getopts "e:" opt; do
     esac
 done
 
+# Retired services: the directory is kept (and documented) but nothing starts.
+# Seerr was replaced by SeerrNG, which now answers request.alimunee.com.
+RETIRED_SERVICES=(seerr)
+
 is_excluded() {
     local name="$1"
     for ex in "${EXCLUDE[@]}"; do
         [[ "$name" == "$ex" ]] && return 0
+    done
+    return 1
+}
+
+is_retired() {
+    local name="$1"
+    for r in "${RETIRED_SERVICES[@]}"; do
+        [[ "$name" == "$r" ]] && return 0
     done
     return 1
 }
@@ -59,6 +71,7 @@ for dir in "$SERVICES_DIR"/*/; do
         traefik|postfix|cloudflared|adguard) continue ;;
     esac
     is_excluded "$name" && { echo "  ⊘ $name (excluded)"; continue; }
+    is_retired "$name" && { echo "  ⊘ $name (retired)"; continue; }
     start "$name"
 done
 

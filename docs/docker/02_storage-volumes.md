@@ -28,6 +28,11 @@ Core storage architecture using Btrfs filesystem with Docker volumes for persist
 │   ├── comics/        → Comic collection (Kavita)
 │   ├── manga/         → Manga collection (Kavita)
 │   └── downloads/     → qBittorrent downloads
+├── Games/             → Game library, @games subvolume (HDD, no snapshots)
+│   ├── roms/          → ROM library (RomM, ROMarrNG)
+│   ├── pc/            → Imported PC games (QuestarrNG)
+│   ├── bios/          → Console BIOS files
+│   ├── saves/ states/ screenshots/
 ├── Immich/            → Photo storage (HDD)
 │   └── uploads/       → Photo & video uploads
 └── shared/            → Shared between services (HDD)
@@ -41,6 +46,7 @@ Core storage architecture using Btrfs filesystem with Docker volumes for persist
 | **System Data**      | `/storage/data/service`    | NVMe SSD     | Service configuration & databases |
 | **Media Files**      | `/storage/media/*`         | HDD          | Media library storage             |
 | **Photo Storage**    | `/storage/Immich/*`        | HDD          | Photo & video uploads             |
+| **Game Library**     | `/storage/Games/*`         | HDD          | ROMs, PC games, BIOS, saves (no snapshots) |
 | **Cloud Storage**    | `/storage/data/opencloud`  | NVMe SSD     | OpenCloud config, data & files    |
 | **Document Storage** | `/storage/data/paperless`  | NVMe SSD     | Document archive (paperless-ngx)  |
 | **Shared Data**      | `/storage/shared/*`        | HDD          | Cross-service data                |

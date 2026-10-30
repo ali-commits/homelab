@@ -1,4 +1,14 @@
-# Seerr
+# Seerr - RETIRED (replaced by seerrng)
+
+**Status**: Stopped. The directory and its data are kept, and `seerr` is listed
+in `RETIRED_SERVICES` inside `scripts/start-all.sh` so it is not started with the
+rest of the stack. The hostname `request.alimunee.com` now belongs to **seerrng**,
+which speaks the same API and adds ROMs, games, music and books to the request
+workflow.
+
+To revive it, remove `seerr` from `RETIRED_SERVICES` and stop `seerrng` first —
+two Traefik routers claiming one hostname means whichever loads last wins.
+
 
 **Purpose**: Media request and discovery platform (unified replacement for Overseerr/Jellyseerr)
 

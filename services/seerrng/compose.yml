@@ -1,0 +1,41 @@
+services:
+  seerrng:
+    image: ghcr.io/snapetech-org/seerrng:latest
+    container_name: seerrng
+    init: true
+    env_file:
+      - .env
+    environment:
+      - TZ=Asia/Kuala_Lumpur
+      - LOG_LEVEL=info
+      - PORT=5055
+    volumes:
+      # Holds settings, the database and the request history.
+      - /storage/data/seerrng/config:/app/config
+    dns:
+      - 8.8.8.8
+      - 1.1.1.1
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.seerrng.rule=Host(`request.alimunee.com`)"
+      - "traefik.http.services.seerrng.loadbalancer.server.port=5055"
+      - "traefik.docker.network=proxy"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:5055/api/v1/status"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+        reservations:
+          memory: 256M
+
+networks:
+  proxy:
+    external: true

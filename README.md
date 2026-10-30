@@ -6,7 +6,7 @@
 
 ## 🏆 Infrastructure Highlights
 
-**RedRipper** is a comprehensive homelab infrastructure running **44 containerized services** on Fedora 43 Server, delivering enterprise-grade capabilities for media streaming, cloud storage, AI/ML workloads, and system monitoring. Built with security, performance, and automation at its core.
+**RedRipper** is a comprehensive homelab infrastructure running **48 containerized services** on Fedora 43 Server, delivering enterprise-grade capabilities for media streaming, cloud storage, AI/ML workloads, and system monitoring. Built with security, performance, and automation at its core.
 
 ### ⚡ Performance Powerhouse
 - **AMD Threadripper 2920X**: 12-core/24-thread @ 3.5GHz for heavy workloads
@@ -26,7 +26,7 @@
 - **3-2-1 Backup Strategy**: Snapper snapshots + Kopia daily backups to Backblaze B2
 - **Remote Access**: Tailscale VPN with Magic DNS and subnet routing
 - **Email Delivery**: Postfix SMTP relay with Brevo upstream for notifications
-- **Container Orchestration**: 44 services across 7 categories with Traefik routing
+- **Container Orchestration**: 48 services across 7 categories with Traefik routing
 - **Wake-on-Demand**: Sablier scales 13 low-traffic services to zero, waking them instantly on request
 
 ---
@@ -35,7 +35,7 @@
 
 | **Category**                   | **Count** | **Key Services**                          | **Purpose**                                         |
 | ------------------------------ | --------- | ----------------------------------------- | --------------------------------------------------- |
-| **🎬 Media & Entertainment**    | 9         | Jellyfin, *arr stack, Kavita              | GPU-accelerated streaming & content management      |
+| **🎬 Media & Entertainment**    | 14        | Jellyfin, *arr stack, Kavita, RomM, SeerrNG | GPU-accelerated streaming, content & game management |
 | **☁️ Data & Productivity**      | 11        | OpenCloud, Immich, AFFiNE, Karakeep       | Cloud storage, photo AI, knowledge base             |
 | **🤖 AI/ML Services**           | 4         | Lobe Chat, Karakeep, Paperless-GPT        | Multi-LLM chat, AI bookmarks, document processing   |
 | **🔧 Productivity Tools**       | 12        | Forgejo, N8N, Syncthing, IT-Tools, Excalidraw | Git hosting, automation, file sync, dev utilities |
@@ -43,7 +43,7 @@
 | **🛡️ Core Infrastructure**      | 3         | Traefik, Cloudflared, AdGuard             | Routing, tunneling, DNS filtering, auto-updates     |
 | **🔐 Security & Communication** | 4         | Zitadel, ntfy, Postfix, Tuwunel           | SSO, notifications, SMTP relay, private Matrix chat |
 
-**Total: 44 Production Services** | [📖 Complete Service Reference](docs/docker/00_README.md)
+**Total: 48 Production Services** | [📖 Complete Service Reference](docs/docker/00_README.md)
 
 ---
 
