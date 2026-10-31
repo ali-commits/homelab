@@ -9,6 +9,9 @@ services:
       - TZ=Asia/Kuala_Lumpur
       - LOG_LEVEL=info
       - PORT=5055
+      # Cloudflare terminates TLS; the built-in self-signed HTTPS would only add a
+      # 5056 listener and a redirect that confuses healthchecks and API clients.
+      - SEERR_TLS_MODE=disabled
     volumes:
       # Holds settings, the database and the request history.
       - /storage/data/seerrng/config:/app/config
@@ -24,7 +27,7 @@ services:
       - "traefik.docker.network=proxy"
     restart: unless-stopped
     healthcheck:
-      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:5055/api/v1/status"]
+      test: ["CMD", "node", "-e", "require('http').get('http://127.0.0.1:5055/api/v1/status', r => process.exit(r.statusCode < 400 ? 0 : 1)).on('error', () => process.exit(1))"]
       interval: 30s
       timeout: 10s
       retries: 3
