@@ -2,6 +2,12 @@ services:
   jellyfin:
     image: linuxserver/jellyfin:nightly # v12 (rollback: linuxserver/jellyfin:latest = 10.11.11)
     container_name: jellyfin
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8096/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 120s
     restart: unless-stopped
     environment:
       - PUID=1000

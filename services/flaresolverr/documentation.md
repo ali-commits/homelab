@@ -11,7 +11,13 @@
 
 | Configuration     | Details                               |
 |-------------------|---------------------------------------|
-| External Access   | flaresolverr.alimunee.com             |
+| External Access   | Disabled (internal only)              |
 | Cookie Domain     | Not explicitly configured             |
 | TLS               | Disabled internally (handled by Cloudflare) |
 | Bootstrap Admin   | Not applicable                                |
+
+## Access (2026-11-09)
+
+The public Traefik route is disabled. Prowlarr reaches FlareSolverr at
+http://flaresolverr:8191 over the proxy network. The container still has a
+healthcheck on http://localhost:8191/.

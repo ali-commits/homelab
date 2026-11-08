@@ -2,13 +2,18 @@ services:
   radarr:
     image: linuxserver/radarr:latest
     container_name: radarr
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:7878/ping || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
     env_file:
       - .env
     environment:
       - PUID=1000
       - PGID=1000
       - TZ=Asia/Kuala_Lumpur
-      - AUTHENTICATION_METHOD=None
     volumes:
       - /storage/data/radarr:/config
       - /storage/media/movies:/movies

@@ -10,7 +10,7 @@
 | Hardware Acceleration | `NVIDIA GTX 1070 (NVENC)`     |
 | GPU Driver            | `NVIDIA 575.64.05, CUDA 12.9` |
 | Container Runtime     | `nvidia-container-runtime`    |
-| Memory Limits         | `6GB max, 1GB minimum`        |
+| Memory Limits         | `12GB max, 1GB minimum`        |
 | Timezone              | `Asia/Kuala_Lumpur`           |
 | PUID/PGID             | `1000`                        |
 
@@ -68,7 +68,7 @@ Each library is properly configured with metadata agents and automated scanning 
 **Supported Encoders**:
 - ✅ **H.264 NVENC**: Up to 4K@60fps, 3+ concurrent streams
 - ✅ **HEVC NVENC**: Up to 4K@60fps, 2+ concurrent streams
-- ✅ **AV1 NVENC**: Next-gen encoding support
+- ❌ **AV1**: not supported in hardware on the GTX 1070; AV1 files fall back to CPU
 
 **Performance Benefits**:
 - **CPU Usage**: Reduced from 80-100% to 10-30% during transcoding
@@ -81,7 +81,7 @@ Each library is properly configured with metadata agents and automated scanning 
 **Hardware Acceleration Settings**:
 1. Navigate to **Admin Dashboard** → **Playbook** → **Transcoding**
 2. **Hardware Acceleration**: `NVIDIA NVENC`
-3. **Enable hardware decoding for**: H264, HEVC, VP9, AV1
+3. **Enable hardware decoding for**: H264, HEVC, VP9 (not AV1 on this GPU)
 4. **Enable hardware encoding**: ✅ Enabled
 5. **Allow encoding in HEVC format**: ✅ Enabled
 
@@ -225,3 +225,8 @@ uses a different config/cache layout.
 
 **Last Updated**: June 28, 2026
 **Configuration Status**: ✅ Production Ready with GPU Acceleration (Jellyfin 12.0)
+
+## Healthcheck (2026-11-09)
+
+The container healthcheck calls http://localhost:8096/health every 30 seconds.
+The compose limit is 12 GB, which is generous for the current idle footprint.

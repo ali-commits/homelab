@@ -11,8 +11,8 @@ Complete media automation, streaming, and library management stack with GPU acce
 - **Radarr** - Movie collection manager ([📖](../../services/radarr/documentation.md))
 - **Sonarr** - TV show collection manager ([📖](../../services/sonarr/documentation.md))
 - **Bazarr** - Subtitle management ([📖](../../services/bazarr/documentation.md))
-- **Seerr** - RETIRED, replaced by SeerrNG; directory and data kept ([📖](../../services/seerr/documentation.md))
-- **SeerrNG** - Media, ROM and game request front-end ([📖](../../services/seerrng/documentation.md))
+- **Seerr** - Media request front-end; answers request.alimunee.com ([📖](../../services/seerr/documentation.md))
+- **SeerrNG** - RETIRED, replaced by Seerr; directory and data kept ([📖](../../services/seerrng/documentation.md))
 
 ### Download & Processing
 - **qBittorrent** - Download client ([📖](../../services/qbit/documentation.md))
@@ -32,9 +32,8 @@ btrfs subvolume (`/storage/Games`), deliberately outside every Snapshot config.
 ### Request Flow
 
 ```
-SeerrNG ──► ROMarrNG  (Retro / ROM platforms)
-        └─► QuestarrNG (Modern / PC variants)
-GG Requestz ──(webhook, on approval)──► ROMarrNG
+Seerr ──► Radarr / Sonarr (film, TV)
+GG Requestz ──► ROMarrNG (ROM requests)
 ROMarrNG / QuestarrNG ──► qBittorrent ──► /storage/Games ──► RomM
 ```
 
@@ -115,3 +114,53 @@ ROMarrNG / QuestarrNG ──► qBittorrent ──► /storage/Games ──► R
 ---
 
 *For detailed service configuration and troubleshooting, refer to individual service documentation and [troubleshooting.md](troubleshooting.md)*
+
+## Quality profiles (2026-11-09)
+
+Radarr and Sonarr now have three shared-purpose profiles:
+
+| Profile | Use | Allowed | Cutoff |
+| --- | --- | --- | --- |
+| 4K (2160p -> 1080p fallback) | Default for movies and TV | 2160p Bluray/WEB, then 1080p Bluray/WEB/HDTV | WEB 2160p group |
+| Full HD (1080p) | When 4K is not wanted | 1080p Bluray/WEB/HDTV | Bluray-1080p |
+| Anime (1080p) | Anime series | 1080p Bluray/WEB/HDTV | Bluray-1080p |
+
+Notes:
+
+- Remux qualities are deliberately not allowed. This keeps a 4K movie around 25 GB
+  and a 1080p movie around 12 GB instead of 60 GB remuxes.
+- HDR is preferred within the same resolution: HDR10 +100, HDR10+ +150,
+  Dolby Vision +200, HLG +100. A 4K SDR release still beats a 1080p HDR release.
+- AV1 has a -50 score. It is not blocked, because it may be the only release, but
+  HEVC/H.264 are preferred. The GTX 1070 cannot decode AV1 in hardware.
+- Seerr defaults to the 4K profile for Radarr and Sonarr; Sonarr anime defaults
+  to Anime (1080p).
+
+## Watched-media cleanup (planned, Maintainerr)
+
+Policy to start with:
+
+- TV season: delete when all episodes are watched, the last play was more than
+  60 days ago, and the series has ended. Keep the current season, anything tagged
+  keep, and anime by default.
+- Movie: delete when watched and the last play was more than 90 days ago, unless
+  tagged keep or in a favourites collection.
+- Run daily, dry-run for one week, then enable deletion with ntfy notifications.
+
+## TODO: transcoding / codec normalisation
+
+Not installed yet. Tdarr, Unmanic or FileFlows could remux or transcode the
+library to HEVC/H.264 for old clients or to remove AV1. This is deliberately
+deferred: the library is mostly 1080p and direct-plays, and a full transcode is
+days of work with quality loss. Revisit if AV1 playback or very large remuxes
+become a real problem.
+
+## Cleanup and maintenance tools (2026-11-09)
+
+- **Cleanuparr** - queue and download cleanup. UI at https://cleanuparr.alimunee.com.
+  Start with Dry Run enabled.
+- **Maintainerr** - watched-media cleanup at https://maintainerr.alimunee.com,
+  protected by Traefik basic auth because it has no built-in login. Policy: 60
+  days for ended TV seasons, 90 days for movies, keep tag excluded.
+- **qbit_manage** - daily qBittorrent category/tag hygiene. No web UI; dry-run
+  mode by default. Logs with: docker logs qbit_manage --tail 100.

@@ -1,0 +1,25 @@
+services:
+  qbit_manage:
+    image: ghcr.io/stuffanthings/qbit_manage:latest
+    container_name: qbit_manage
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - QBT_RUN=false
+      - QBT_SCHEDULE=1440
+      - QBT_CONFIG_DIR=/config
+      - QBT_LOGFILE=qbit_manage.log
+      - QBT_DRY_RUN=true
+      - QBT_LOG_LEVEL=INFO
+      - TZ=Asia/Kuala_Lumpur
+    volumes:
+      - /storage/data/qbit_manage:/config
+      - /storage/media/downloads:/downloads
+      - /storage/data/qbittorrent/qBittorrent/BT_backup:/qbittorrent/BT_backup:ro
+    networks:
+      - proxy
+
+networks:
+  proxy:
+    external: true

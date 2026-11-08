@@ -26,3 +26,13 @@
 | FlareSolverr | `flaresolverr:8191` |
 | NTFY         | `http://ntfy`       |
 | qBittorrent  | `qbittorrent:8080`  |
+
+## Current setup (2026-11-09)
+
+- 12 indexers remain after cleanup; six dead ones and two without definitions
+  were removed.
+- FlareSolverr is called internally at http://flaresolverr:8191. Its public
+  hostname is disabled.
+- Allowed Hosts is set; authentication is Forms.
+- Container healthcheck calls /ping every 30 seconds.
+- The webhook notification target is still failing and needs repair.

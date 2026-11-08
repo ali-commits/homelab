@@ -2,6 +2,12 @@ services:
   sonarr:
     image: linuxserver/sonarr:latest
     container_name: sonarr
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8989/ping || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
     environment:
       - PUID=1000
       - PGID=1000

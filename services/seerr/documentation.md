@@ -1,14 +1,13 @@
-# Seerr - RETIRED (replaced by seerrng)
+# Seerr - media request front-end
 
-**Status**: Stopped. The directory and its data are kept, and `seerr` is listed
-in `RETIRED_SERVICES` inside `scripts/start-all.sh` so it is not started with the
-rest of the stack. The hostname `request.alimunee.com` now belongs to **seerrng**,
-which speaks the same API and adds ROMs, games, music and books to the request
-workflow.
+**Status**: Active. Answers request.alimunee.com. SeerrNG is retired; its data
+is kept at /storage/data/seerrng/config. Seerr's own data is at
+/storage/data/jellyseerr.
 
-To revive it, remove `seerr` from `RETIRED_SERVICES` and stop `seerrng` first —
-two Traefik routers claiming one hostname means whichever loads last wins.
+**Version**: 3.5.1 (ghcr.io/seerr-team/seerr:latest)
 
+**Default quality**: Radarr and Sonarr both default to
+4K (2160p -> 1080p fallback); Sonarr anime uses Anime (1080p).
 
 **Purpose**: Media request and discovery platform (unified replacement for Overseerr/Jellyseerr)
 
@@ -34,3 +33,7 @@ Migrated from `fallenbagel/jellyseerr:latest`. Data location kept at `/storage/d
 ```bash
 docker run --rm -v /storage/data/jellyseerr:/data alpine chown -R 1000:1000 /data
 ```
+
+**2026-11-09**: SeerrNG was retired and this Seerr instance was restored. SeerrNG's
+data remains at /storage/data/seerrng/config. Requests created in SeerrNG after the
+original migration are not in this Seerr database.

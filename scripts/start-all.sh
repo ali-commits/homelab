@@ -17,8 +17,8 @@ while getopts "e:" opt; do
 done
 
 # Retired services: the directory is kept (and documented) but nothing starts.
-# Seerr was replaced by SeerrNG, which now answers request.alimunee.com.
-RETIRED_SERVICES=(seerr)
+# SeerrNG is retired; Seerr answers request.alimunee.com again.
+RETIRED_SERVICES=(seerrng)
 
 is_excluded() {
     local name="$1"

@@ -19,3 +19,7 @@
 | Cookie Domain     | Not explicitly configured             |
 | TLS               | Disabled internally (handled by Cloudflare) |
 | Bootstrap Admin   | Not configured via environment variables |
+
+## Healthcheck (2026-11-09)
+
+The container healthcheck calls the Bazarr web root every 30 seconds.

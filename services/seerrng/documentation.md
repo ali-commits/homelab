@@ -1,12 +1,19 @@
-# SeerrNG - Media and game request front-end
+# SeerrNG - RETIRED (replaced by Seerr)
+
+**Status**: Stopped. seerrng is listed in RETIRED_SERVICES inside
+scripts/start-all.sh. Seerr now answers request.alimunee.com. The SeerrNG
+data remains at /storage/data/seerrng/config for rollback or migration.
+
+**2026-11-09**: Replaced by Seerr. This directory and data are retained for
+reference and rollback. Seerr now answers request.alimunee.com.
 
 ## Purpose
 
 SeerrNG is the Seerr fork that adds ROMs, PC games, music, books, comics and
-software to the existing movie/TV request workflow, with the same approval and
-quota model. It replaces **seerr** (retired, directory kept) on the same
-hostname, and fans requests out to the acquisition services: ROMarrNG for
-emulation, QuestarrNG for PC games, Radarr/Sonarr for film and TV.
+software to the existing movie/TV request workflow. It was replaced by **seerr**
+on 2026-11-09 and is kept for reference and rollback. It used to fan requests out
+to ROMarrNG for emulation, QuestarrNG for PC games, and Radarr/Sonarr for film
+and TV.
 
 ## Configuration
 
