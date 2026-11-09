@@ -16,7 +16,8 @@ Complete media automation, streaming, and library management stack with GPU acce
 
 ### Download & Processing
 - **qBittorrent** - Download client ([📖](../../services/qbit/documentation.md))
-- **Flood** - Modern qBittorrent web UI ([📖](../../services/flood/documentation.md))
+- **Qui** - qBittorrent web UI with backups, cross-seed and reverse proxy ([📖](../../services/qui/documentation.md))
+- **Flood** - RETIRED, replaced by Qui; directory and data kept ([📖](../../services/flood/documentation.md))
 - **Flaresolverr** - Cloudflare bypass service ([📖](../../services/flaresolverr/documentation.md))
 
 ## Game Library & Acquisition (Cartridge stack)
@@ -164,3 +165,13 @@ become a real problem.
   days for ended TV seasons, 90 days for movies, keep tag excluded.
 - **qbit_manage** - daily qBittorrent category/tag hygiene. No web UI; dry-run
   mode by default. Logs with: docker logs qbit_manage --tail 100.
+
+## TODO / evaluation (2026-11-09)
+
+- **OmniArr** - https://github.com/WonderAliceUwU/OmniArr. Polished unified
+  Jellyfin/Sonarr/Radarr discovery and request UI. Not installed: private
+  closed-source project, no license file, no security policy, very new (v1.2.4,
+  about 59 GitHub stars, 0 forks, image first published 2026-10-12). If tested,
+  run it in a sandbox on a separate data directory, LAN/Tailscale only, and do
+  not replace Seerr or expose it publicly until the licence and security posture
+  are clear.

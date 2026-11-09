@@ -18,7 +18,7 @@ done
 
 # Retired services: the directory is kept (and documented) but nothing starts.
 # SeerrNG is retired; Seerr answers request.alimunee.com again.
-RETIRED_SERVICES=(seerrng)
+RETIRED_SERVICES=(seerrng flood)
 
 is_excluded() {
     local name="$1"

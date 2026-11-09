@@ -47,3 +47,10 @@
 - DNS for `flood.alimunee.com` must point to your server's IP
 - Flood acts as a web UI frontend for various download clients
 - Can connect to qBittorrent, Transmission, rTorrent, and others
+
+---
+
+**Status (2026-11-09)**: RETIRED. Replaced by Qui at https://qui.alimunee.com.
+The container is stopped, its Cloudflare route and DNS record are removed, and
+flood is listed in RETIRED_SERVICES in scripts/start-all.sh. The directory and
+data are kept for rollback.

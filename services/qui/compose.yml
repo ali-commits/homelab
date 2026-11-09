@@ -1,0 +1,26 @@
+services:
+  qui:
+    image: ghcr.io/autobrr/qui:latest
+    container_name: qui
+    restart: unless-stopped
+    environment:
+      - TZ=Asia/Kuala_Lumpur
+      - PUID=1000
+      - PGID=1000
+    volumes:
+      - /storage/data/qui:/config
+      - /storage/media/downloads:/downloads
+      - /storage/data/qbittorrent/qBittorrent/BT_backup:/qbittorrent/BT_backup:ro
+    ports:
+      - 7476:7476
+    labels:
+      - 'traefik.enable=true'
+      - 'traefik.http.routers.qui.rule=Host(`qui.alimunee.com`)'
+      - 'traefik.http.services.qui.loadbalancer.server.port=7476'
+      - 'traefik.docker.network=proxy'
+    networks:
+      - proxy
+
+networks:
+  proxy:
+    external: true
