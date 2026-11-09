@@ -36,8 +36,8 @@
 **Data Storage**:
 
 - Uploads: `/storage/Immich/uploads`
-- Database: `/storage/Immich/database`
-- Model Cache: `/storage/Immich/model-cache`
+- Database: `/storage/data/immich/database`
+- Model Cache: `/storage/data/immich/model-cache`
 
 **Machine Learning Configuration**:
 
@@ -126,3 +126,7 @@ The Immich mobile app can be configured to connect to the server:
 - Albums and sharing
 - Mobile app support
 - Metadata extraction
+
+## NVMe library — 2026-11-07
+
+The full library subvolume and all 13 Snapper snapshots were migrated from HDD to NVMe. The bind mount stays `/storage/Immich/uploads:/data`; `/etc/fstab` now mounts NVMe `@immich` at `/storage/Immich`. PostgreSQL and ML cache were already on NVMe and did not move. Verified all 18,282 live originals against Immich SHA-1 checksums, all 50,583 derivative paths, an unchanged database count of 18,305 assets, container write access, API/website health, and a fresh Kopia backup plus sample restore. Original HDD data is retained. See `/HOMELAB/docs/incidents/2026-11-07_immich-nvme-migration.md`.
