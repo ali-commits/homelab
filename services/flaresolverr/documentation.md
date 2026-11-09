@@ -21,3 +21,7 @@
 The public Traefik route is disabled. Prowlarr reaches FlareSolverr at
 http://flaresolverr:8191 over the proxy network. The container still has a
 healthcheck on http://localhost:8191/.
+
+Prowlarr's proxy assignment is tag-scoped. The FlareSolverr proxy has the
+flaresolverr tag (tag 2); indexers carrying that tag, including 1337x, route
+through FlareSolverr. An indexer without the tag bypasses it.

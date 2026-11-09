@@ -29,12 +29,15 @@
 
 ## Current setup (2026-11-09)
 
-- 13 indexers remain after cleanup; six dead ones and two without definitions
+- 14 indexers remain after cleanup; six dead ones and two without definitions
   were removed.
+- 1337x was added on 2026-11-09. Prowlarr proxy assignment is tag-scoped: the
+  FlareSolverr proxy carries the flaresolverr tag (tag 2), and 1337x carries the
+  same tag, so its requests go through FlareSolverr. This clears the Cloudflare
+  block that rejects anonymous requests.
 - LimeTorrents was added on 2026-11-09 and syncs to Sonarr. Radarr rejects it
   because it returns no results in Radarr's movie categories.
-- 1337x was tested and rejected: every URL is Cloudflare-blocked in Prowlarr.
-  Anidex refused connections. TorrentGalaxy, BT4G and TokyoTosho are not in the
+- Anidex refused connections. TorrentGalaxy, BT4G and TokyoTosho are not in the
   current Prowlarr schema.
 - FlareSolverr is called internally at http://flaresolverr:8191. Its public
   hostname is disabled.
