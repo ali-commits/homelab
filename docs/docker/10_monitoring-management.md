@@ -52,14 +52,14 @@ Sablier intercepts Traefik requests and wakes stopped containers on first access
 
 | Group | Containers |
 |---|---|
-| `affine-stack` | affine_server, affine_migration_job, affine_redis, affine_postgres |
+| `affine-stack` | affine_server, affine_redis, affine_postgres |
 | `chartdb-stack` | chartdb |
 | `drawdb-stack` | drawdb |
 | `excalidraw-stack` | excalidraw |
 | `glance-stack` | glance |
 | `it-tools-stack` | it-tools |
 | `linkwarden-stack` | linkwarden, linkwarden-db, linkwarden-meilisearch |
-| `lobe-chat-stack` | lobe_chat, lobe_chat_db, lobe_chat_minio |
+| `lobe-chat-stack` | lobe_chat, lobe_chat_db |
 | `outline-stack` | outline, outline-db, outline-redis |
 | `paperless-ngx-stack` | paperless-ngx, paperless-db, paperless-redis, paperless-tika, paperless-gotenberg |
 | `paperless-gpt-stack` | paperless-gpt |
@@ -156,3 +156,7 @@ definition is reviewable alongside the service. See
 ---
 
 *For detailed monitoring and management service configuration, refer to individual service documentation[troubleshooting.md](troubleshooting.md)*
+
+### Maintenance correction — 2026-11-06
+
+AFFiNE migration jobs are not members of a Sablier group; completed jobs are handled through dependency conditions with `--provider.docker.honor-restart-policy=true`. Lobe Chat MinIO is always-on so attachments and the storage console remain available while the chat app and database sleep. See [maintenance record](../incidents/2026-11-06_maintenance.md).
