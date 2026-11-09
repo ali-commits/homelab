@@ -21,3 +21,6 @@ calligraphy-compare*
 # graphify knowledge-graph output (regenerate with: graphify extract .)
 graphify-out/
 
+
+__pycache__/
+*.pyc
