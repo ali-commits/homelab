@@ -14,6 +14,8 @@ else
     ALERT_EMAIL=""
 fi
 
+NTFY_TOPIC="${NTFY_TOPIC:-${NTFY_DEFAULT_TOPIC:-system-alerts}}"
+
 LOG_FILE="/var/log/btrfs-smart-monitor.log"
 TEMP_DIR="/tmp/btrfs-monitor"
 mkdir -p "$TEMP_DIR"

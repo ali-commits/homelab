@@ -8,7 +8,7 @@
 
 | Task                    | Frequency | Purpose              | Implementation                                                                                                     |
 | ----------------------- | --------- | -------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| **SMART/Btrfs Monitor** | Hourly    | Health monitoring    | `btrfs-smart-monitor.timer`                                                                                        |
+| **SMART/Btrfs Monitor** | Daily 09:00     | Health monitoring    | `btrfs-smart-monitor.timer`                                                                                        |
 | **Storage Monitor**     | On demand | CoW growth detection | `/HOMELAB/scripts/storage-monitor.sh` — logs to `/storage/data/logs/storage-monitor/` (cron removed post-incident) |
 | **Btrfs Scrub**         | Weekly    | Data integrity       | `btrfs-scrub.timer`                                                                                                |
 | **Snapshot Cleanup**    | Automatic | Space management     | Snapper timeline cleanup                                                                                           |
@@ -254,3 +254,7 @@ sudo btrfs check --readonly /dev/device
 
 ---
 *For automated monitoring details, see: [System Monitoring](monitoring.md)*
+
+## Fedora 45 boot ordering — 2026-11-06
+
+Docker waits for `akmods.service` and `nvidia-persistenced.service` before starting containers. NVIDIA persistence waits for akmods and loads the NVIDIA module first. This prevents GPU containers failing before a new kernel module is built. Overrides are in `/etc/systemd/system/docker.service.d/50-redripper-nvidia.conf` and `/etc/systemd/system/nvidia-persistenced.service.d/50-redripper-akmods.conf`, with source copies under `/HOMELAB/configs/systemd/`. A new-kernel boot may take longer while akmods compiles. See [upgrade record](../incidents/2026-11-06_fedora45-upgrade.md).

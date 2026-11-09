@@ -7,7 +7,7 @@
 | **CPU**    | AMD Ryzen Threadripper 2920X (12-core/24-thread @ 3.5GHz) | High-performance workstation processor     |
 | **Memory** | 32GB DDR4                                                 | Excellent for containerized workloads      |
 | **GPU**    | NVIDIA GeForce GTX 1070 (8GB VRAM)                        | Hardware transcoding & ML acceleration     |
-| **OS**     | Fedora Linux 43 (Server Edition)                          | Modern server platform with latest drivers |
+| **OS**     | Fedora Linux 45 (Server Edition)                          | Modern server platform with latest drivers |
 | **Uptime** | Typically high                                            | Stable 24/7 operation                      |
 
 ## 💾 Storage Hardware
@@ -25,7 +25,7 @@
 | **VRAM**           | 8GB GDDR5               | High-bandwidth memory |
 | **CUDA Cores**     | 1920                    | Parallel processing   |
 | **Video Encoder**  | NVENC (H.264/H.265)     | Hardware transcoding  |
-| **Driver Version** | 580.95.05               | Latest Fedora drivers |
+| **Driver Version** | 580.196.07               | Latest Fedora drivers |
 | **CUDA Version**   | 13.0                    | ML framework support  |
 
 ### Storage Architecture
@@ -349,3 +349,7 @@ grep MHz /proc/cpuinfo | awk -F: '{print $2}' | sort -n | uniq -c
 # Full sensor readings
 sensors
 ```
+
+## Current HDD warning — 2026-11-06
+
+`/dev/sda` reports one pending sector and one historical reported-uncorrectable count. The short SMART test passed, but the warning remains. Do not treat the older good-health inventory label as an all-clear. See [maintenance record](../incidents/2026-11-06_maintenance.md) for evidence and backup coverage.

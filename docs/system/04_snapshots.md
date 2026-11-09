@@ -12,7 +12,7 @@ The homelab uses Snapper for local snapshot management:
 
 **Local Snapshots (Snapper)**: Provides instant, frequent, on-site snapshots for rapid recovery from common issues like accidental file deletion, configuration errors, or bad software updates. These are not true backups as they reside on the same physical hardware.
 
-**Note**: The previous backup service to S3 has been deprecated. Future backup solutions will be implemented separately.
+**Note**: Off-site backups use Kopia with Backblaze B2; see [off-site backup documentation](08_backups.md).
 
 ## Snapshot Configurations Overview
 
@@ -20,7 +20,7 @@ The homelab uses Snapper for local snapshot management:
 | -------------------- | ------ | ----- | ------ | ------- | ----------- | ---------- |
 | `/` (root)           | 0      | 7     | 0      | 2       | 20%         | 20%        |
 | `/storage/data`      | 4      | 7     | 0      | 4       | 20%         | 20%        |
-| `/storage/Immich`    | 5      | 7     | 4      | 2       | 25%         | 20%        |
+| `/storage/Immich`    | 0 | 7 | 0 | 4 | 25%         | 20%        |
 | `/storage/shared`    | 5      | 7     | 4      | 2       | 25%         | 20%        |
 
 > **Note:** Root and data retention tightened in March 2026 after the NVMe storage exhaustion incident. Weekly snapshots removed; root hourly disabled entirely. Other subvolumes (immich, shared) retain original schedule.
@@ -114,3 +114,7 @@ sudo grub2-mkconfig -o /boot/grub2/grub.cfg
 2. In GRUB menu, select "Fedora Linux snapshots"
 3. Choose the desired snapshot date/time
 4. System boots in read-only mode from that snapshot
+
+## Immich snapshot location — 2026-11-07
+
+Snapper config `immich` still uses `SUBVOLUME="/storage/Immich"`, now backed by NVMe `@immich`. Snapshot numbers, dates, descriptions, and read-only snapshot data were preserved. The installed retention settings were retained (0 hourly, 7 daily, 0 weekly, 4 monthly, 0 yearly); creation and cleanup timers are active. The original HDD history remains offline.

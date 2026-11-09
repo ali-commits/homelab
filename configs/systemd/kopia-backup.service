@@ -1,7 +1,8 @@
 [Unit]
+RequiresMountsFor=/storage/data /storage/Immich
 Description=Kopia Backup Service
 After=network-online.target
-Wants=kopia-backup.timer
+Wants=network-online.target
 
 [Service]
 Type=oneshot

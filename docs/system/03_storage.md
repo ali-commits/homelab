@@ -10,8 +10,8 @@ The homelab uses a multi-tier Btrfs storage architecture providing flexibility, 
 
 | Tier        | Device(s)          | Capacity | Purpose                   | RAID Level |
 | ----------- | ------------------ | -------- | ------------------------- | ---------- |
-| **System**  | NVMe SSD (nvme0n1) | 1TB      | OS, applications, Docker  | Single     |
-| **Storage** | Single HDD (sda)   | 3.6TB    | Media, photos, cloud data | Single     |
+| **System**  | NVMe SSD (nvme0n1) | 1TB      | OS, apps, Docker, Immich  | Single     |
+| **Storage** | Single HDD (sda)   | 3.6TB    | Media/shared; retained Immich copy | Single     |
 
 ## 🏗️ Current Storage Layout
 
@@ -34,7 +34,7 @@ The homelab uses a multi-tier Btrfs storage architecture providing flexibility, 
 - **UUID**: `cfe8****************************2a7a`
 - **Profile**: Single device
 - **Compression**: zstd (default)
-- **Usage**: ~50GB used / 953GB total
+- **Usage**: live values from `df -h /` (shared by all NVMe subvolumes)
 
 ### Storage Filesystem (`/dev/sda1`)
 - **Label**: "storage"
@@ -42,7 +42,7 @@ The homelab uses a multi-tier Btrfs storage architecture providing flexibility, 
 - **Data Profile**: Single device
 - **Metadata Profile**: Single device
 - **Compression**: zstd (default)
-- **Usage**: ~900GB used / 3.6TB total
+- **Usage**: live values from `df -h /storage/media`
 
 ## 📁 Subvolume Layout
 
@@ -58,11 +58,11 @@ The homelab uses a multi-tier Btrfs storage architecture providing flexibility, 
 | `@data`           | `/storage/data`      | Application data | NVMe   | Yes (Snapper) |
 | `@tmp`            | `/tmp`               | Temporary files  | NVMe   | No            |
 | `@var`            | `/var`               | Variable data    | NVMe   | No            |
-| `@var_cache`      | `/var/cache`         | System cache     | NVMe   | No            |
-| `@var_logs`       | `/var/logs`          | System logs      | NVMe   | No            |
-| `@var_lib_docker` | `/var/lib/docker`    | Docker data      | NVMe   | No            |
+| `@cache`      | `/var/cache`         | System cache     | NVMe   | No            |
+| `@logs`       | `/var/logs`          | System logs      | NVMe   | No            |
+| `@docker` | `/var/lib/docker`    | Docker data      | NVMe   | No            |
 | `@media`          | `/storage/media`     | Media files      | HDD    | Manual        |
-| `@immich`         | `/storage/Immich`    | Photo library    | HDD    | Yes (Snapper) |
+| `@immich`         | `/storage/Immich`    | Photo library    | NVMe | Yes (Snapper) |
 | `@shared`         | `/storage/shared`    | Shared data      | HDD    | Yes (Snapper) |
 
 **Mount Options**: `noatime,compress=zstd,space_cache=v2,subvol=@`
@@ -183,3 +183,7 @@ sudo du -sh /storage/* | sort -hr
 *For filesystem mount configuration, see: `/HOMELAB/configs/system/fstab`*
 *For snapshot policies, see: `/HOMELAB/configs/snapper/`*
 *For NFS exports, see: `/HOMELAB/configs/nfs/exports`*
+
+## Immich NVMe migration — 2026-11-07
+
+The active `/storage/Immich` mount is NVMe subvolume `@immich` on UUID `cfe839e4-9e04-499f-afab-d4a502232a7a`. Immich, Snapper, and Kopia keep the same pathname. All 13 existing Snapper snapshots were transferred and verified, and new snapshot 4752 was created on NVMe. The HDD subvolume `@immich` and its snapshots remain intact but are no longer the active library. See [migration record](../incidents/2026-11-07_immich-nvme-migration.md).

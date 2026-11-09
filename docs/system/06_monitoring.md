@@ -11,7 +11,7 @@
 
 | Service                   | Schedule   | Purpose                        | Status   |
 | ------------------------- | ---------- | ------------------------------ | -------- |
-| **Btrfs & SMART Monitor** | Hourly     | Real-time health monitoring    | ✅ Active |
+| **Btrfs & SMART Monitor** | Daily 09:00     | Real-time health monitoring    | ✅ Active |
 | **Btrfs Scrub**           | Weekly     | Data integrity verification    | ✅ Active |
 | **Snapper Snapshots**     | Hourly     | Automated filesystem snapshots | ✅ Active |
 | **Fail2ban**              | Continuous | SSH intrusion detection        | ✅ Active |
@@ -20,7 +20,7 @@
 ### 1. Btrfs & SMART Monitor
 - **Script**: `/usr/local/bin/btrfs-smart-monitor.sh`
 - **Service**: `btrfs-smart-monitor.service`
-- **Timer**: `btrfs-smart-monitor.timer` (every hour)
+- **Timer**: `btrfs-smart-monitor.timer` (daily at 09:00 Asia/Kuala_Lumpur)
 - **Log**: `/var/log/btrfs-smart-monitor.log`
 
 #### Monitoring Targets

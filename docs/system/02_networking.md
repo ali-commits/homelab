@@ -95,3 +95,7 @@ sudo tcpdump -i enp2s0
 # Test DNS resolution
 dig @1.1.1.1 google.com
 ```
+
+## Verified live configuration — 2026-11-06
+
+The active interface is `enp5s0` on Fedora 45, at `192.168.1.2/24`, gateway `192.168.1.1`. Older interface examples above are historical. NetworkManager wait-online is enabled for boot-time backup readiness. Tailscale remains `100.102.64.99`.

@@ -1,10 +1,8 @@
 [Unit]
-Description=Run Btrfs and SMART monitoring every hour
-Requires=btrfs-smart-monitor.service
+Description=Run Btrfs and SMART monitoring daily at 09:00
 
 [Timer]
-OnBootSec=5min
-OnUnitActiveSec=1h
+OnCalendar=*-*-* 09:00:00
 Persistent=true
 
 [Install]

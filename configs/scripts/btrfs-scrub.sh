@@ -11,6 +11,8 @@ else
     NTFY_TOPIC="homelab-alerts"
 fi
 
+NTFY_TOPIC="${NTFY_TOPIC:-${NTFY_DEFAULT_TOPIC:-system-alerts}}"
+
 LOG_FILE="/var/log/btrfs-scrub.log"
 
 # Function to log messages
@@ -43,46 +45,35 @@ scrub_filesystem() {
     log_message "Starting scrub for $fs_name ($mount_point)"
     send_notification "Btrfs Scrub Started" "Starting data integrity check for $fs_name" 2
     
-    # Start scrub
-    if btrfs scrub start "$mount_point"; then
-        log_message "Scrub started successfully for $mount_point"
-        
-        # Wait for completion and monitor progress
-        while btrfs scrub status "$mount_point" | grep -q "running"; do
-            sleep 300  # Check every 5 minutes
-        done
-        
-        # Get final status
-        local scrub_result=$(btrfs scrub status "$mount_point")
+    # Stay in the foreground so systemd tracks the worker and its exit status.
+    # A background worker can be killed when this oneshot service exits.
+    if btrfs scrub start -B "$mount_point"; then
+        local scrub_result
+        scrub_result=$(btrfs scrub status "$mount_point")
         log_message "Scrub completed for $mount_point"
-        
-        # Check for errors
-        if echo "$scrub_result" | grep -q "unrecoverable"; then
-            send_notification "Btrfs Scrub Failed" "Unrecoverable errors found on $fs_name:\n$scrub_result" 5
-        elif echo "$scrub_result" | grep -q "corrected"; then
-            send_notification "Btrfs Scrub Corrected Errors" "Correctable errors found and fixed on $fs_name:\n$scrub_result" 4
-        else
-            send_notification "Btrfs Scrub Completed" "Data integrity check completed successfully for $fs_name" 2
-        fi
-        
+        send_notification "Btrfs Scrub Completed" "Data integrity check completed successfully for $fs_name" 2
         log_message "Scrub result: $scrub_result"
     else
-        log_message "Failed to start scrub for $mount_point"
-        send_notification "Btrfs Scrub Failed" "Failed to start scrub for $fs_name" 4
+        local status=$?
+        log_message "Scrub failed for $mount_point (exit $status)"
+        send_notification "Btrfs Scrub Failed" "Scrub failed for $fs_name (exit $status); check $LOG_FILE" 5
+        return "$status"
     fi
 }
 
 # Main function
 main() {
+    local failed=0
     log_message "Starting scheduled Btrfs scrub"
     
     # Scrub SSD filesystem (root)
-    scrub_filesystem "/" "SSD Root"
+    scrub_filesystem "/" "SSD Root" || failed=1
     
     # Scrub HDD RAID filesystem
-    scrub_filesystem "/storage/media" "HDD RAID Storage"
+    scrub_filesystem "/storage/media" "HDD Storage" || failed=1
     
     log_message "Scheduled Btrfs scrub completed"
+    return "$failed"
 }
 
 main "$@"

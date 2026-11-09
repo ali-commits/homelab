@@ -202,3 +202,7 @@ sudo kopia policy set --global --add-ignore ".snapshots/" --add-ignore "/.snapsh
 *Last updated: 2026-06-22*
 *System status: ✅ Migrated to Backblaze B2 (S3-compatible API)*
 *Retention: 10 daily + 4 weekly + 3 monthly · Daily at 02:00*
+
+## Immich backup continuity — 2026-11-07
+
+`/storage/Immich` is now the NVMe `@immich` subvolume. The Kopia target path, repository, source identity, retention, and nightly schedule are unchanged. Both installed and source backup service units now require `/storage/data` and `/storage/Immich` mounts. A new post-migration backup and restore of an original image were verified. Existing `.snapshots` exclusions remain unchanged: local Snapper history lives on NVMe; Kopia retains its independent off-site history.
