@@ -29,8 +29,13 @@
 
 ## Current setup (2026-11-09)
 
-- 12 indexers remain after cleanup; six dead ones and two without definitions
+- 13 indexers remain after cleanup; six dead ones and two without definitions
   were removed.
+- LimeTorrents was added on 2026-11-09 and syncs to Sonarr. Radarr rejects it
+  because it returns no results in Radarr's movie categories.
+- 1337x was tested and rejected: every URL is Cloudflare-blocked in Prowlarr.
+  Anidex refused connections. TorrentGalaxy, BT4G and TokyoTosho are not in the
+  current Prowlarr schema.
 - FlareSolverr is called internally at http://flaresolverr:8191. Its public
   hostname is disabled.
 - Allowed Hosts is set; authentication is Forms.
