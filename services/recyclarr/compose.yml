@@ -1,0 +1,18 @@
+services:
+  recyclarr:
+    image: ghcr.io/recyclarr/recyclarr:8
+    container_name: recyclarr
+    restart: "no"
+    user: "1000:1000"
+    env_file:
+      - .env
+    volumes:
+      - /storage/data/recyclarr:/config
+      - /HOMELAB/services/recyclarr/recyclarr.yml:/config/recyclarr.yml:ro
+    networks:
+      - proxy
+    command: ["sync"]
+
+networks:
+  proxy:
+    external: true

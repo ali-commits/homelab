@@ -19,6 +19,8 @@ Complete media automation, streaming, and library management stack with GPU acce
 - **Qui** - qBittorrent web UI with backups, cross-seed and reverse proxy ([📖](../../services/qui/documentation.md))
 - **Flood** - RETIRED, replaced by Qui; directory and data kept ([📖](../../services/flood/documentation.md))
 - **Flaresolverr** - Cloudflare bypass service ([📖](../../services/flaresolverr/documentation.md))
+- **Seekarr** - polite missing/upgrade search for Sonarr/Radarr ([📖](../../services/seekarr/documentation.md))
+- **Recyclarr** - daily TRaSH custom-format sync for Radarr/Sonarr ([📖](../../services/recyclarr/documentation.md))
 
 ## Game Library & Acquisition (Cartridge stack)
 
@@ -132,6 +134,7 @@ Notes:
   and a 1080p movie around 12 GB instead of 60 GB remuxes.
 - HDR is preferred within the same resolution: HDR10 +100, HDR10+ +150,
   Dolby Vision +200, HLG +100. A 4K SDR release still beats a 1080p HDR release.
+- Recyclarr now owns the official DV Boost, HDR10+ Boost, HLG, AV1 and Repack/Proper scores; HDR10, DualAudio and Japanese remain manual.
 - AV1 has a -50 score. It is not blocked, because it may be the only release, but
   HEVC/H.264 are preferred. The GTX 1070 cannot decode AV1 in hardware.
 - Seerr defaults to the 4K profile for Radarr and Sonarr; Sonarr anime defaults

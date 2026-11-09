@@ -1,0 +1,10 @@
+[Unit]
+Description=Sync TRaSH guides to Radarr and Sonarr with Recyclarr
+After=network-online.target docker.service
+Wants=network-online.target
+RequiresMountsFor=/storage/data
+
+[Service]
+Type=oneshot
+WorkingDirectory=/HOMELAB/services/recyclarr
+ExecStart=/usr/bin/docker compose run --rm recyclarr sync
