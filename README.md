@@ -6,7 +6,7 @@
 
 ## 🏆 Infrastructure Highlights
 
-**RedRipper** is a comprehensive homelab infrastructure running **48 containerized services** on Fedora 43 Server, delivering enterprise-grade capabilities for media streaming, cloud storage, AI/ML workloads, and system monitoring. Built with security, performance, and automation at its core.
+**RedRipper** is a comprehensive homelab infrastructure running **48 containerized services** on Fedora 45 Server, delivering enterprise-grade capabilities for media streaming, cloud storage, AI/ML workloads, and system monitoring. Built with security, performance, and automation at its core.
 
 ### ⚡ Performance Powerhouse
 - **AMD Threadripper 2920X**: 12-core/24-thread @ 3.5GHz for heavy workloads

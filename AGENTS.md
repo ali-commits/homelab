@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-**RedRipper** is a single-node homelab running 48 containerized services on Fedora 43 Server with Docker Compose. The host is an AMD Threadripper 2920X / 32GB RAM / GTX 1070 with dual-tier Btrfs storage (1TB NVMe + 3.6TB HDD). Static IP: `192.168.1.2`.
+**RedRipper** is a single-node homelab running 48 containerized services on Fedora 45 Server with Docker Compose. The host is an AMD Threadripper 2920X / 32GB RAM / GTX 1070 with dual-tier Btrfs storage (1TB NVMe + 3.6TB HDD). Static IP: `192.168.1.2`.
 
 ## Repository Layout
 
@@ -77,8 +77,8 @@ Tailscale VPN (redripper.taila7b279.ts.net) ---------> Services
 - **Sablier** — Scales 13 low-traffic services to zero, wakes on HTTP request
 
 ### Storage Layout
-- **NVMe (1TB)**: `/` (root, snapper), `/storage/data` (snapper), `/var/lib/docker`
-- **HDD (3.6TB)**: `/storage/media`, `/storage/Immich` (snapper), `/storage/shared` (snapper)
+- **NVMe (1TB)**: `/` (root, snapper), `/storage/data` (snapper), `/var/lib/docker`, `/storage/Immich` (NVMe `@immich`, Snapper)
+- **HDD (3.6TB)**: `/storage/media`, `/storage/shared` (snapper), `/storage/Games`; original HDD `@immich` retained offline after NVMe migration
 - **Backups**: Snapper snapshots (hourly/daily) + Kopia daily to Backblaze B2 (S3-compatible API)
 
 ## Working with Services
