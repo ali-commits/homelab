@@ -45,3 +45,7 @@ The following environment variables are configured via the `.env` file located i
 ## Network Configuration
 
 The AFFiNE services are connected to the `proxy` network, which is an external network managed by Traefik. This allows Traefik to route external traffic to the `affine` service based on the configured labels.
+
+## Wake-on-demand correction — 2026-11-06
+
+Keep `affine_migration_job` outside the Sablier group. It exits after successful migration and cannot satisfy group readiness as a running service. Sablier honors restart policy for completed dependencies; the long-running app uses `unless-stopped`. See `/HOMELAB/docs/incidents/2026-11-06_maintenance.md`.

@@ -5,7 +5,7 @@ services:
     restart: unless-stopped
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro
-    command: start --provider.name=docker
+    command: start --provider.name=docker --provider.docker.honor-restart-policy=true
     networks:
       - proxy
 
