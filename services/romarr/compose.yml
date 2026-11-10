@@ -56,6 +56,9 @@ services:
       - "traefik.enable=true"
       - "traefik.http.routers.romarr.rule=Host(`romarr.alimunee.com`)"
       - "traefik.http.services.romarr.loadbalancer.server.port=6868"
+      - "traefik.http.middlewares.romarr-headers.headers.customrequestheaders.X-Forwarded-Proto=https"
+      - "traefik.http.middlewares.romarr-headers.headers.customrequestheaders.Host=romarr.alimunee.com"
+      - "traefik.http.routers.romarr.middlewares=romarr-headers"
       - "traefik.docker.network=proxy"
     healthcheck:
       # The image has python3 but no wget/curl, and Traefik v3 filters
