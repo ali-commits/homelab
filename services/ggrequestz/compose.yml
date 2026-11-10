@@ -18,7 +18,7 @@ services:
       - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
       - REDIS_URL=redis://ggrequestz-redis:6379
       - SESSION_SECRET=${SESSION_SECRET}
-      - AUTH_METHOD=basic
+      - AUTH_METHOD=oidc
       - IGDB_CLIENT_ID=${IGDB_CLIENT_ID}
       - IGDB_CLIENT_SECRET=${IGDB_CLIENT_SECRET}
       # Library cross-reference against RomM.
