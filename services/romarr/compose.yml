@@ -44,6 +44,12 @@ services:
       # Settings, history, the API key and the password hash — this is the install.
       - /storage/data/romarr/config:/config
       # Library root, exactly the tree RomM scans.
+      # Local patches: IGDB search+sort, the RomM scan route, Switch 2, and
+      # region-tag title matching. Keep the files outside the image.
+      - /storage/data/romarr/metadata.py:/app/romarr/metadata.py:ro
+      - /storage/data/romarr/platforms.py:/app/romarr/platforms.py:ro
+      - /storage/data/romarr/selection.py:/app/romarr/selection.py:ro
+      - /storage/data/romarr/clients.py:/app/romarr/clients.py:ro
       - /storage/Games/roms:/roms
       # Completed downloads. The right-hand side must match what qBittorrent reports.
       - /storage/media/downloads:/downloads
