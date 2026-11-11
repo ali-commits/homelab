@@ -1,0 +1,42 @@
+services:
+  homarr:
+    image: ghcr.io/homarr-labs/homarr:latest
+    container_name: homarr
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - TZ=Asia/Kuala_Lumpur
+      - BASE_URL=https://alimunee.com
+      - PUID=1000
+      # Docker socket is root:docker 0660 on the host.
+      - PGID=987
+      - HOMARR_TRUSTED_PROXIES=172.19.0.0/16
+    volumes:
+      - /storage/data/homarr/appdata:/appdata
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    group_add:
+      - "987"
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.homarr.rule=Host(`alimunee.com`)"
+      # Matrix discovery owns /.well-known/matrix on this host at priority 100.
+      - "traefik.http.routers.homarr.priority=1"
+      - "traefik.http.services.homarr.loadbalancer.server.port=7575"
+      - "traefik.docker.network=proxy"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:7575/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+
+networks:
+  proxy:
+    external: true
