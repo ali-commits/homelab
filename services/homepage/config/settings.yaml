@@ -1,0 +1,22 @@
+title: Ali's Homelab
+description: Every service, one page
+headerStyle: boxed
+hideVersion: true
+statusStyle: dot
+
+layout:
+  Media:
+    style: row
+    columns: 4
+  Gaming:
+    style: row
+    columns: 4
+  Files & Documents:
+    style: row
+    columns: 5
+  Productivity:
+    style: row
+    columns: 5
+  Infrastructure:
+    style: row
+    columns: 5

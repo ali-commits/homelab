@@ -1,0 +1,21 @@
+- resources:
+    label: RedRipper
+    cpu: true
+    memory: true
+    disk: /
+
+- search:
+    provider: duckduckgo
+    target: _blank
+
+- datetime:
+    text_size: xl
+    format:
+      timeStyle: short
+      dateStyle: short
+
+- openmeteo:
+    label: Kuala Lumpur
+    latitude: 3.1390
+    longitude: 101.6869
+    timezone: Asia/Kuala_Lumpur

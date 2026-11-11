@@ -1,0 +1,239 @@
+- Media:
+  - Jellyfin:
+      href: https://tv.alimunee.com
+      description: Movies and TV
+      icon: jellyfin.png
+      server: my-docker
+      container: jellyfin
+  - Seerr:
+      href: https://request.alimunee.com
+      description: Request movies and shows
+      icon: seerr.png
+      server: my-docker
+      container: seerr
+  - Radarr:
+      href: https://radarr.alimunee.com
+      description: Movie automation
+      icon: radarr.png
+      server: my-docker
+      container: radarr
+  - Sonarr:
+      href: https://sonarr.alimunee.com
+      description: TV automation
+      icon: sonarr.png
+      server: my-docker
+      container: sonarr
+  - Bazarr:
+      href: https://bazarr.alimunee.com
+      description: Subtitles
+      icon: bazarr.png
+      server: my-docker
+      container: bazarr
+  - Prowlarr:
+      href: https://prowlarr.alimunee.com
+      description: Indexer manager
+      icon: prowlarr.png
+      server: my-docker
+      container: prowlarr
+  - qBittorrent:
+      href: https://qbit.alimunee.com
+      description: Torrent client
+      icon: qbittorrent.png
+      server: my-docker
+      container: qbittorrent
+  - Qui:
+      href: https://qui.alimunee.com
+      description: qBittorrent web UI
+      icon: sh-qui
+      server: my-docker
+      container: qui
+  - Maintainerr:
+      href: https://maintainerr.alimunee.com
+      description: Media cleanup rules
+      icon: maintainerr.png
+      server: my-docker
+      container: maintainerr
+  - Cleanuparr:
+      href: https://cleanuparr.alimunee.com
+      description: Download cleanup
+      icon: sh-cleanuparr
+      server: my-docker
+      container: cleanuparr
+  - Huntarr:
+      href: https://huntarr.alimunee.com
+      description: Missing-media hunter
+      icon: sh-huntarr
+      server: my-docker
+      container: seekarr
+- Gaming:
+  - RomM:
+      href: https://rom.alimunee.com
+      description: ROM library and browser play
+      icon: romm.png
+      server: my-docker
+      container: romm
+  - ROMarr:
+      href: https://romarr.alimunee.com
+      description: ROM acquisition and filing
+      icon: sh-romarr
+      server: my-docker
+      container: romarr
+  - Questarr:
+      href: https://games.alimunee.com
+      description: Game requests and discovery
+      icon: sh-questarr
+      server: my-docker
+      container: questarrng
+  - GG Requestz:
+      href: https://discover.alimunee.com
+      description: Game request queue
+      icon: sh-seerr
+      server: my-docker
+      container: ggrequestz
+- Files & Documents:
+  - Immich:
+      href: https://photos.alimunee.com
+      description: Photos and videos
+      icon: immich.png
+      server: my-docker
+      container: immich_server
+  - OpenCloud:
+      href: https://drive.alimunee.com
+      description: File sync and share
+      icon: sh-opencloud
+      server: my-docker
+      container: opencloud
+  - Syncthing:
+      href: https://sync.alimunee.com
+      description: Folder sync
+      icon: syncthing.png
+      server: my-docker
+      container: syncthing
+  - Kavita:
+      href: https://comics.alimunee.com
+      description: Comics and books
+      icon: kavita.png
+      server: my-docker
+      container: kavita
+  - Karakeep:
+      href: https://keep.alimunee.com
+      description: Bookmarks with AI tags
+      icon: karakeep.png
+      server: my-docker
+      container: karakeep
+  - Paperless-ngx:
+      href: https://docs.alimunee.com
+      description: Document archive · starts on demand
+      icon: paperless-ngx.png
+  - Paperless-GPT:
+      href: https://aidocs.alimunee.com
+      description: AI document metadata · starts on demand
+      icon: sh-openai
+  - Stirling PDF:
+      href: https://pdf.alimunee.com
+      description: PDF toolbox · starts on demand
+      icon: stirling-pdf.png
+  - PdfCraft:
+      href: https://pdfcraft.alimunee.com
+      description: PDF editing · starts on demand
+      icon: sh-pdfcraft
+  - Vert:
+      href: https://convert.alimunee.com
+      description: File converter
+      icon: sh-vert
+      server: my-docker
+      container: vert
+- Productivity:
+  - AFFiNE:
+      href: https://notes.alimunee.com
+      description: Notes and whiteboards · starts on demand
+      icon: affine.png
+  - Outline:
+      href: https://note.alimunee.com
+      description: Team wiki · starts on demand
+      icon: outline.png
+  - Excalidraw:
+      href: https://diagram.alimunee.com
+      description: Diagrams · starts on demand
+      icon: excalidraw.png
+  - DrawDB:
+      href: https://drawdb.alimunee.com
+      description: Database diagrams · starts on demand
+      icon: sh-drawdb
+  - ChartDB:
+      href: https://chartdb.alimunee.com
+      description: Database charts · starts on demand
+      icon: sh-chartdb
+  - IT Tools:
+      href: https://tools.alimunee.com
+      description: Developer utilities · starts on demand
+      icon: it-tools.png
+  - Forgejo:
+      href: https://git.alimunee.com
+      description: Git hosting
+      icon: forgejo.png
+      server: my-docker
+      container: forgejo
+  - n8n:
+      href: https://automate.alimunee.com
+      description: Automation workflows
+      icon: n8n.png
+      server: my-docker
+      container: n8n
+  - LobeChat:
+      href: https://chat.alimunee.com
+      description: AI chat · starts on demand
+      icon: lobe-chat.png
+  - Element:
+      href: https://element.alimunee.com
+      description: Matrix chat
+      icon: element.png
+      server: my-docker
+      container: element-web
+  - Vaultwarden:
+      href: https://vaultwarden.alimunee.com
+      description: Passwords
+      icon: vaultwarden.png
+      server: my-docker
+      container: vaultwarden
+  - ntfy:
+      href: https://notification.alimunee.com
+      description: Push notifications
+      icon: ntfy.png
+      server: my-docker
+      container: ntfy
+- Infrastructure:
+  - Arcane:
+      href: https://manage.alimunee.com
+      description: Docker management
+      icon: sh-arcane
+      server: my-docker
+      container: arcane
+  - Beszel:
+      href: https://monitor.alimunee.com
+      description: Server metrics
+      icon: beszel.png
+      server: my-docker
+      container: beszel
+  - Uptime Kuma:
+      href: https://uptime.alimunee.com
+      description: Service monitoring
+      icon: uptime-kuma.png
+      server: my-docker
+      container: uptime-kuma
+  - AdGuard Home:
+      href: https://adguard.alimunee.com
+      description: DNS and ad blocking
+      icon: adguard-home.png
+      server: my-docker
+      container: adguard
+  - Zitadel:
+      href: https://zitadel.alimunee.com
+      description: SSO and identity
+      icon: zitadel.png
+      server: my-docker
+      container: zitadel
+  - Glance:
+      href: https://glance.alimunee.com
+      description: Widget dashboard · starts on demand
+      icon: glance.png
