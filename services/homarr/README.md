@@ -17,6 +17,21 @@ Username: `ali`
 The password was set during onboarding. Change it under Profile after first
 login.
 
+## Board
+
+The `home` board is the default for desktop and mobile:
+
+- 43 app tiles grouped into Media, Gaming, Files & Documents, Productivity
+  and Infrastructure.
+- Overview widgets: clock, weather, Prowlarr indexers, qBittorrent downloads,
+  Seerr requests, Jellyfin streams and the Sonarr/Radarr calendar.
+- App status pings are disabled because many services are Sablier on-demand;
+  pinging them would keep waking them.
+
+Integrations configured: Sonarr, Radarr, Prowlarr, qBittorrent, Seerr,
+Jellyfin and Bazarr. Integration URLs use Docker service names; external URLs
+point at the public `*.alimunee.com` hostnames.
+
 ## Data
 
 `/storage/data/homarr/appdata` contains the SQLite database and configuration.
