@@ -23,8 +23,8 @@ The `home` board is the default for desktop and mobile:
 
 - 43 app tiles grouped into Media, Gaming, Files & Documents, Productivity
   and Infrastructure.
-- Overview widgets: clock, weather, Prowlarr indexers, qBittorrent downloads,
-  Seerr requests, Jellyfin streams and the Sonarr/Radarr calendar.
+- Overview widgets: clock, weather, qBittorrent downloads, Seerr requests,
+  Jellyfin streams and the Sonarr/Radarr calendar.
 - App status pings are disabled because many services are Sablier on-demand;
   pinging them would keep waking them.
 
