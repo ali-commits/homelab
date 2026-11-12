@@ -21,12 +21,13 @@ login.
 
 The `home` board is the default for desktop and mobile:
 
-- 43 app tiles grouped into Media, Gaming, Files & Documents, Productivity
+- 41 app tiles grouped into Media, Gaming, Files & Documents, Productivity
   and Infrastructure.
 - Overview widgets: clock, weather, qBittorrent downloads, Seerr requests,
   Jellyfin streams and the Sonarr/Radarr calendar.
 - App status pings are disabled because many services are Sablier on-demand;
   pinging them would keep waking them.
+- Glance is intentionally not on the board. LobeChat was removed from the host.
 
 Integrations configured: Sonarr, Radarr, Prowlarr, qBittorrent, Seerr,
 Jellyfin and Bazarr. Integration URLs use Docker service names; external URLs
