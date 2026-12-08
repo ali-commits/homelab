@@ -20,7 +20,7 @@ Foundation services providing routing, networking, DNS, and system-level functio
 ### AdGuard - DNS Filtering & Ad Blocking
 - **Purpose**: Network-wide DNS filtering and ad blocking
 - **Ports**: 53 (DNS), 3333, 8989 (web interface)
-- **Domain**: adguard.alimunee.com
+- **Domain**: adguard.alimunee.com (admin UI), doh.alimunee.com (DNS-over-HTTPS for remote clients)
 - **Documentation**: [📖](../../services/adguard/documentation.md)
 
 ### Sablier - Middleware for Scaling Containers to Zero
